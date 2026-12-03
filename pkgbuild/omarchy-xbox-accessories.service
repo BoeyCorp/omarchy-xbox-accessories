@@ -1,0 +1,13 @@
+[Unit]
+Description=Xbox Accessories controller remapping
+
+[Service]
+# The daemon is ready once it owns its bus name.
+Type=dbus
+BusName=org.omarchy.XboxAccessories
+ExecStart=/usr/bin/omarchy-xbox-accessories daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

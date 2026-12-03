@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+BUILD="${BUILD_DIR:-$ROOT/build}"
+mkdir -p "$BUILD/tests"
+cd "$BUILD/tests"
+
+qmake6 "$ROOT/tests/omarchy-xbox-accessories_tests.pro"
+make -j"$(nproc)"
+QT_QPA_PLATFORM=offscreen ./omarchy-xbox-accessories_tests "$@"

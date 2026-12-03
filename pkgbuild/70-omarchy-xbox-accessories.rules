@@ -1,0 +1,13 @@
+# Omarchy Xbox Accessories
+
+# The daemon makes its virtual controller and keyboard through /dev/uinput, so
+# the user at the seat gets access to it, as Steam's rules give. The number
+# keeps this before 73-seat-late.rules, which applies uaccess.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+
+# The guide button light of an Elite Series 2 on xone. Its sysfs files are
+# root-owned, so give the input group write access to brightness and mode.
+# "change" is here because pacman's udev hook triggers change events.
+ACTION=="add|change", SUBSYSTEM=="leds", KERNEL=="gip*:white:status", \
+  RUN+="/usr/bin/chgrp input /sys%p/brightness /sys%p/mode", \
+  RUN+="/usr/bin/chmod g+w /sys%p/brightness /sys%p/mode"

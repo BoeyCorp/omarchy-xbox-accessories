@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+# BUILD_DIR lets parallel builds of one checkout stay apart.
+BUILD="${BUILD_DIR:-$ROOT/build}"
+mkdir -p "$BUILD"
+cd "$BUILD"
+
+qmake6 "$ROOT/omarchy-xbox-accessories.pro"
+make -j"$(nproc)"
+
+echo "Built $BUILD/omarchy-xbox-accessories"

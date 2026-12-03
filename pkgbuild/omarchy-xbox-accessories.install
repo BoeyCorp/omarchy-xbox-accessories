@@ -1,0 +1,23 @@
+post_install() {
+  cat <<'MESSAGE'
+==> Start the remap service for your user:
+==>   systemctl --user enable --now omarchy-xbox-accessories
+==> Reconnect the controller, so the new udev rule lets the service
+==> set the guide button light. If the service reports no permission
+==> on /dev/uinput, log out and in again.
+MESSAGE
+}
+
+post_upgrade() {
+  cat <<'MESSAGE'
+==> Restart the remap service to use the new version:
+==>   systemctl --user restart omarchy-xbox-accessories
+MESSAGE
+}
+
+post_remove() {
+  cat <<'MESSAGE'
+==> Stop and turn off the remap service for your user:
+==>   systemctl --user disable --now omarchy-xbox-accessories
+MESSAGE
+}
