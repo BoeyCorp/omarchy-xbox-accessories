@@ -104,7 +104,7 @@ Item {
                 Rectangle {
                     Layout.alignment: Qt.AlignTop
                     Layout.topMargin: 5
-                    width: 8; height: 8; radius: 4
+                    Layout.preferredWidth: 8; Layout.preferredHeight: 8; radius: 4
                     color: !backend.serviceAvailable ? theme.danger : theme.faint
                 }
                 ColumnLayout {

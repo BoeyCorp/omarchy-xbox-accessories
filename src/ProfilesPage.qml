@@ -158,8 +158,8 @@ Item {
                         contentItem: RowLayout {
                             spacing: 10
                             Rectangle {
-                                width: 8
-                                height: 8
+                                Layout.preferredWidth: 8
+                                Layout.preferredHeight: 8
                                 radius: 4
                                 color: row.modelData.active ? theme.accent : "transparent"
                                 border.color: row.modelData.active ? theme.accent : theme.lineStrong

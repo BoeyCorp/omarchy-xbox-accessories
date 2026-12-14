@@ -1,6 +1,7 @@
 <RCC>
     <qresource prefix="/">
         <file alias="Main.qml">Main.qml</file>
+        <file alias="omarchy-xbox-accessories.svg">../share/omarchy-xbox-accessories.svg</file>
         <file alias="Style.js">Style.js</file>
         <file alias="Labels.js">Labels.js</file>
         <file alias="AppButton.qml">AppButton.qml</file>
