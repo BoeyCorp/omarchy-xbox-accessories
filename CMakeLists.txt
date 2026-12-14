@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(omarchy-xbox-accessories VERSION 0.1.0 LANGUAGES CXX)
+project(omarchy-xbox-accessories VERSION 0.1.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -45,4 +45,8 @@ install(FILES share/omarchy-xbox-accessories.desktop DESTINATION ${CMAKE_INSTALL
 install(FILES share/omarchy-xbox-accessories.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 install(FILES share/omarchy-xbox-accessories.service DESTINATION lib/systemd/user)
 install(FILES share/70-omarchy-xbox-accessories.rules DESTINATION lib/udev/rules.d)
+# Omarchy draws the app icon in the theme's colors under its Arcade and
+# Papercraft icon sets. It reads each set from $OMARCHY_PATH/icons/<set>, so
+# under /usr these join Omarchy's own and need no file in the user's home.
+install(DIRECTORY share/icons/ DESTINATION ${CMAKE_INSTALL_DATADIR}/omarchy/icons)
 install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/omarchy-xbox-accessories)
