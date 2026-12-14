@@ -122,9 +122,10 @@ D-Bus API.
 ## Themed icons
 
 `share/icons/arcade/` and `share/icons/papercraft/` hold the app icon for
-Omarchy's Arcade and Papercraft icon sets. Omarchy draws each one in the
-theme's colors. To use them now, copy them to the same folders under
-`~/.config/omarchy/icons/`.
+Omarchy's Arcade and Papercraft icon sets. The install puts them in
+`/usr/share/omarchy/icons/`, beside Omarchy's own icons, and Omarchy draws
+them in the theme's colors. They show at the next theme or icon set change.
+To show them at once, run `omarchy-theme-set-icons`.
 
 ## Develop
 
